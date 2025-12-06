@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>La2mache — Freeze Dried Ice Cream & Premium Belgian Chocolate</title>
+  <meta name="description" content="La2Mache offers premium freeze-dried ice cream and Belgian chocolates. Indulge in unique flavors and artisanal treats.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    :root{
+      --pink:#dd3463;
+      --pink-dark:#b72b52;
+      --cream:#f8ebd9;
+      --cream-light:#fff7f0;
+      --text-dark:#1a1a1a;
+      --radius:18px;
+      --max-width:1100px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Poppins',sans-serif;
+      background:var(--cream);
+      color:var(--text-dark);
+      overflow-x:hidden;
+    }
+
+    header{
+      background:var(--pink);
+      color:white;
+      padding:20px 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:10;
+      box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    }
+    .logo{font-weight:700;font-size:24px;letter-spacing:1px}
+    nav a{margin-left:24px;text-decoration:none;color:white;font-weight:500;transition:opacity .3s}
+    nav a:hover{opacity:0.8}
+
+    .hero{
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center;border-radius:var(--radius);
+      background:linear-gradient(135deg,var(--pink),var(--pink-dark));color:white;padding:100px 20px 120px;position:relative;
+    }
+    .hero h1{font-size:48px;max-width:700px;margin:auto;font-weight:700;line-height:1.2;animation:fadeInDown 1s ease forwards}
+    .hero p{margin-top:16px;font-size:18px;max-width:600px;margin-inline:auto;opacity:0;animation:fadeIn 1.5s ease forwards;animation-delay:0.4s}
+    .hero button{
+      margin-top:28px;padding:14px 26px;border-radius:50px;background:white;color:var(--pink);
+      border:none;font-weight:700;cursor:pointer;font-size:16px;
+      transition:transform .3s,box-shadow .3s, background .3s, color .3s;
+      opacity:0;animation:fadeInUp 1.5s ease forwards;animation-delay:0.8s;
+    }
+    .hero button:hover{
+      transform:translateY(-3px);
+      box-shadow:0 6px 20px rgba(0,0,0,0.15);
+      background:#fff;color:var(--pink-dark);
+    }
+
+    @keyframes fadeIn{to{opacity:1}}
+    @keyframes fadeInUp{to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeInDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+
+    section{max-width:var(--max-width);margin:80px auto;padding-top: 100px;padding-left: 24px ;padding-right: 24px;opacity:0;transform:translateY(20px);transition:opacity 1s ease,transform 1s ease;}
+    section.visible{opacity:1;transform:translateY(0)}
+
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px}
+    .product{background:var(--pink);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,0.05);transition:transform .3s,box-shadow .3s}
+    .product:hover{transform:translateY(-5px);box-shadow:0 10px 28px rgba(0,0,0,0.1)}
+    .product img{width:100%;height:220px;object-fit:cover;transition:transform .4s ease}
+    .product:hover img{transform:scale(1.05)}
+    .product-content{padding:18px}
+    .product-content h3{color:white;font-size:18px;margin-bottom:6px}
+    .product-content p{color:white;font-size:14px;opacity:0.8;margin-bottom:10px}
+    .price{font-weight:700;color:var(--pink)}
+    .buy-btn{display:inline-block;margin-top:20px;padding:10px 20px;background:white;color:var(--pink);border: none;border-radius:50px;text-decoration:none;font-weight:600;transition:background .3s}
+    .buy-btn:hover{background:var(--pink-dark); color: white;}
+    .rmv-btn{display:inline-block;margin-top:20px;padding:10px 20px;background:white;color:var(--pink);border: none;border-radius:50px;text-decoration:none;font-weight:600;transition:background .3s}
+    .rmv-btn:hover{background:var(--pink-dark); color: white;}
+    label{color: white;}
+    select{margin-top:10px;padding:8px 12px;border-radius:8px;border:1px solid #ccc;font-family:'Poppins',sans-serif;color: var(--pink-dark);}
+
+    .flavors{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center}
+    .flavor{background:var(--pink);color: white;border-radius:var(--radius);padding:20px;box-shadow:0 6px 16px rgba(0,0,0,0.05);transition:transform .3s,box-shadow .3s}
+    .flavor:hover{transform:translateY(-5px);box-shadow:0 10px 24px rgba(0,0,0,0.1)}
+    .flavor h4{margin-bottom:6px}
+
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+    .gallery-grid img{width:100%;border-radius:var(--radius);height:220px;object-fit:fill;transition:transform .4s ease,box-shadow .4s ease}
+    .gallery-grid img:hover{transform:scale(1.05);box-shadow:0 6px 20px rgba(0,0,0,0.1)}
+
+    .about{background:var(--pink);color:white;border-radius:var(--radius);margin: 150px auto;padding:100px 40px;text-align:center}
+    .about h2{font-size:32px;margin-bottom:16px}
+    .about p{max-width:700px;margin:auto;font-size:17px;line-height:1.6;opacity:0.95}
+
+    .contact{background:white;border-radius:var(--radius);padding:40px;box-shadow:0 6px 20px rgba(0,0,0,0.05)}
+    .contact h2{color:var(--pink-dark);margin-bottom:16px;text-align:center}
+    form{display:flex;flex-direction:column;gap:12px;max-width:500px;margin:auto}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid #ddd;font-family:'Poppins',sans-serif}
+    button[type="submit"]{background:var(--pink);color:white;font-weight:600;padding:12px;border:none;border-radius:10px;cursor:pointer;transition:background .3s}
+    button[type="submit"]:hover{background:var(--pink-dark)}
+
+    footer{background:var(--pink-dark);color:white;text-align:center;padding:30px 20px;margin-top:60px}
+    .socials a{color:white;text-decoration:none;margin:0 10px;font-weight:500;transition:opacity .3s}
+    .socials a:hover{opacity:0.7}
+
+    .bag{background:var(--pink);color:white;border-radius:var(--radius);margin: 30px auto;padding:100px 40px;text-align:center}
+    .listItem{margin-top: inherit;margin-bottom: 20px;padding-left: inherit;padding-right: inherit;}
+    .checkbox-container {
+      display: grid;
+      /* Creates 2 columns, each taking an equal fraction of the space */
+      grid-template-columns: repeat(2, 1fr); 
+      gap: 5px;
+    }
+
+    @media(max-width:600px){.hero h1{font-size:34px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">La2Mache</div>
+    <nav>
+      <a href="#products">Shop</a>
+      <a href="#flavors">Flavors</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Premium Freeze-Dried Ice Cream & Belgian Chocolate</h1>
+      <p>Indulge in La2mache’s luxurious treats — where creamy meets crispy, and every bite tells a story of pure delight.</p>
+      <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+    </div>
+  </section>
+
+  <section id="flavors">
+    <h2 style="text-align:center;color:var(--pink-dark);margin-bottom:40px">Freeze-Dried Ice Cream Flavors</h2>
+    <div class="flavors">
+      <div class="flavor"><h4>Nutella</h4><p>Rich hazelnut chocolate bliss.</p></div>
+      <div class="flavor"><h4>Oreo</h4><p>Classic cookies and cream crunch.</p></div>
+      <div class="flavor"><h4>Lotus</h4><p>Caramelized biscuit indulgence.</p></div>
+      <div class="flavor"><h4>Tiramisu</h4><p>Espresso and mascarpone perfection.</p></div>
+      <div class="flavor"><h4>Mango</h4><p>Tropical sweetness with a crisp twist.</p></div>
+      <div class="flavor"><h4>Blueberry (Limited Edition)</h4><p>Vibrant and fruity seasonal delight.</p></div>
+      <div class="flavor"><h4>Pineapple (Limited Edition)</h4><p>Refreshing tropical burst available for a short time.</p></div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2 style="text-align:center;color:var(--pink-dark);margin-bottom:40px">Gallery</h2>
+    <div class="gallery-grid">
+      <img src="https://scontent.cdninstagram.com/v/t51.82787-15/568568411_17949887139041969_2038466559312669045_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&ig_cache_key=Mzc0ODk3NTYwNDY2MzEwNDEzNw%3D%3D.3-ccb1-7&ccb=1-7&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjEyODB4MTI4MC5zZHIuQzMifQ%3D%3D&_nc_ohc=LhK6xMWjZOMQ7kNvwHqOjRp&_nc_oc=Adm3bgYvCGQtk52lptreZzsnSjn7o8JZeHATBa_xP5a6xvNy0cnfL7V0lPr2n4yH79A&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=IA9z2uycpICsnKvm0JN3AA&oh=00_AfinkLN1vhyhVg5TLvCW5F98FT9vEsybbmbSA9tnXkhZZA&oe=690FDC4E" alt="La2mache Chocolate Boxes" loading="lazy">
+      <img src="https://scontent.cdninstagram.com/v/t51.82787-15/569047483_17949887121041969_5396949200488417207_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&ig_cache_key=Mzc0ODk3NTYwNDY1NDcxNTc3OQ%3D%3D.3-ccb1-7&ccb=1-7&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjEyODB4MTI4MC5zZHIuQzMifQ%3D%3D&_nc_ohc=JW2MbPSocDgQ7kNvwFvMEu_&_nc_oc=AdkGoLb-TwdwJEoTVe_v3XrbhN05dkCySibP31NlBWKtKpVQGU3FcSKjbnvZX2vNiTA&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=P8A31F39AOhGwcU8drrKrA&oh=00_Afg6t-zWnx29l0xRB6M1wlp6NiSiKmpl_AzFaxggQgGzdg&oe=690FCD2C" alt="La2mache Chocolate Box Medium" loading="lazy">
+      <img src="https://scontent.cdninstagram.com/v/t51.82787-15/570351535_17949887130041969_8090386127019284088_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&ig_cache_key=Mzc0ODk3NTYwNDY1NDY3MjkyNQ%3D%3D.3-ccb1-7&ccb=1-7&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjE0NDB4MTQ0MC5zZHIuQzMifQ%3D%3D&_nc_ohc=IAyMWiMTc-MQ7kNvwGVzih7&_nc_oc=AdlJOTO3Jjz26NcIHaKmmtxu1zHiz72mHmthTA584AvPYCYdCRGqIuq1Xn8LaV0t468&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=P8A31F39AOhGwcU8drrKrA&oh=00_Afg6_ZJFSQTO9d19NtYtC5CXideRHyOeA-7ApC4ANVDwSA&oe=690FC10B" alt="La2mache Chocolate Box Large" loading="lazy">
+      <img src="https://scontent.cdninstagram.com/v/t51.82787-15/561921968_17948509185041969_2194272069096150685_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&ig_cache_key=MzczOTA1NTQzMjc4MzQ2NTUxNA%3D%3D.3-ccb1-7&ccb=1-7&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjEzNTB4MTY4OC5zZHIuQzMifQ%3D%3D&_nc_ohc=dOZ05xWyHP8Q7kNvwHLJ6bZ&_nc_oc=AdmUZzeVX5Qy_NrHh-SsxptGOEirJYgOhEbP0LkDCag4GkE1xSz9LVfrxnH9jygfv0M&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=bUwYWtzt4Qfo9HU9stuzCg&oh=00_Afj9EWljQTszuFbyFxa5Sy75PQZXJiVCNuQtQQ89DRGr_Q&oe=690FFB45" alt="Nutella Dried Ice Cream" loading="lazy">
+      <img src="https://scontent.cdninstagram.com/v/t51.82787-15/556221793_17947642647041969_7593341127272931356_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&ig_cache_key=MzczMzEyODAxNjkxMTE1MTQxNQ%3D%3D.3-ccb1-7&ccb=1-7&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjEzNTB4MTY4OC5zZHIuQzMifQ%3D%3D&_nc_ohc=J1DIuP-eqH4Q7kNvwGpbQ2r&_nc_oc=AdlOvKgZV6pVshfLzwYroTNvpXeCVFU9v8xhxuW2bmhSMFGTL8Z8GWHGtIAtEIexBYs&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=_OtW104INX80m9Vm-lmADQ&oh=00_Afi8sNCj2wPJoV4Qks8xt11gtw6bYiU4mvxHo2VWTq5uKg&oe=690FE4AD" alt="Limited Time Offer" loading="lazy">
+      <img src="https://scontent.cdninstagram.com/v/t51.82787-15/564061478_17948695437041969_5545104250253069054_n.webp?_nc_cat=100&ig_cache_key=Mzc0MDQxMDg3OTcwMDQxMzM3MQ%3D%3D.3-ccb1-7&ccb=1-7&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjE0NDB4MTQ0MC5zZHIuQzMifQ%3D%3D&_nc_ohc=KHKzs10sDS8Q7kNvwGFAafp&_nc_oc=AdkCfAmaeH0WMETzi4uyUe0fQdp-xwEbt28THq1bz4q2Obe4fD2RpRGkHLw3ggZVdvU&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=bUwYWtzt4Qfo9HU9stuzCg&oh=00_AfgcN4Cn5KdFKI30d8mg1zch3GQYocdHcjPKLPNjfH5DJQ&oe=690FD382" alt="Tiramissu Dried Ice Cream" loading="lazy">
+      <img src="https://scontent.cdninstagram.com/v/t51.75761-15/510938723_17936117703041969_4556511121098928148_n.webp?_nc_cat=102&ig_cache_key=MzY2MDYzNTA5NjMwNjgwODE3Nw%3D%3D.3-ccb1-7&ccb=1-7&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjE0NDB4MTgwMC5zZHIuQzMifQ%3D%3D&_nc_ohc=S-5K7cdXK8sQ7kNvwGLZRsH&_nc_oc=AdlQP7lieanq4UBXxz_mOiG_lqNwBzmV7p0Q6dU3IezArzI0lvXEGrY-Svtc3uqxkjI&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=9YxVVcSMyecbJ4DRlsJSIg&oh=00_AfjYhlUXDu2gDP-SovOvQpvI8VN-2R18_v18OQ1vP6P6rA&oe=690FD42E" alt="Model" loading="lazy">
+    </div>
+  </section>
+
+  <section id="products">
+    <h2 style="text-align:center;color:var(--pink-dark);margin-bottom:40px">Our Signature Treats</h2>
+    <div class="products">
+      <!-- Ice Cream -->
+      <div class="product">
+        <div class="product-content">
+          <h3>Freeze-Dried Ice Cream Bites</h3>
+          <p>Crunchy, creamy, and full of flavor — your favorite ice cream, reimagined.</p>
+          <div style="text-align: left;">
+            <label for="ice-cream-size">Choose Size</label>
+            <select id="ice-cream-size">
+              <option>Small — $2.5</option>
+              <option>Medium — $5.5</option>
+              <option>Large — $9.99</option>
+            </select>
+          </div>
+          <div style="text-align: left;">
+            <label for="ice-cream-flavor">Choose Flavor</label>
+            <select id="ice-cream-flavor">
+              <option>Nutella</option>
+              <option>Oreo</option>
+              <option>Lotus</option>
+              <option>Tiramisu</option>
+              <option>Mango</option>
+              <option>Blueberry</option>
+              <option>Pineapple</option>
+            </select>
+          </div>
+          <div style="text-align: center; margin-top: auto;">
+            <button class="buy-btn"><i class="fa fa-plus"></i> Add To Bag</button>
+          </div>
+        </div>
+      </div>
+      <!-- Belgian Chocolate -->
+      <div class="product">
+        <div class="product-content">
+          <h3>Premium Belgian Chocolate Boxes</h3>
+          <p>Choose between our Medium or Large gift boxes, filled with the finest Belgian chocolates.</p>
+          <div style="text-align: left;">
+            <label for="chocolate-size">Choose Size</label>
+            <select id="chocolate-size">
+              <option>Medium — $19.99</option>
+              <option>Large — $41.99</option>
+            </select>
+          </div>
+          <div style="text-align: center;">
+            <button class="buy-btn"><i class="fa fa-plus"></i> Add To Bag</button>
+          </div>
+        </div>
+      </div>
+      <!-- Mixplosion -->
+      <div class="product">
+        <div class="product-content">
+          <h3>Mixplosion (Up To 4 Flavors)</h3>
+          <p>Crunchy, creamy, and full of flavor — your favorite ice cream, reimagined.</p>
+          <div style="text-align: left;">
+            <label for="mix-cream-size">Choose Size</label>
+            <select id="mix-cream-size">
+              <option>Medium — $5.5</option>
+              <option>Large — $9.99</option>
+            </select>
+          </div>
+          <div style="text-align: left;">
+            <label>Choose Flavors</label>
+            <div id="mix-cream-flavors" class="checkbox-container">
+
+              <span><input type="checkbox" id="flavor1" name="flavor" value="Nutella " class="limited-checkbox">
+              <label for="flavor1">Nutella</label></span>
+
+              <span><input type="checkbox" id="flavor2" name="flavor" value="Oreo " class="limited-checkbox">
+              <label for="flavor2">Oreo</label></span>
+
+              <span><input type="checkbox" id="flavor3" name="flavor" value="Lotus " class="limited-checkbox">
+              <label for="flavor3">Lotus</label></span>
+
+              <span><input type="checkbox" id="flavor4" name="flavor" value="Tiramisu " class="limited-checkbox">
+              <label for="flavor4">Tiramisu</label></span>
+
+              <span><input type="checkbox" id="flavor5" name="flavor" value="Mango " class="limited-checkbox">
+              <label for="flavor5">Mango</label></span>
+
+              <span><input type="checkbox" id="flavor6" name="flavor" value="Blueberry " class="limited-checkbox">
+              <label for="flavor6">Blueberry</label></span>
+
+              <span><input type="checkbox" id="flavor7" name="flavor" value="Pineapple " class="limited-checkbox">
+              <label for="flavor7">Pineapple</label></span>
+
+            </div>
+          </div>
+          <div style="text-align: center;">
+            <button class="buy-btn"><i class="fa fa-plus"></i> Add To Bag</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="La2macheBag">
+    <h2 style="text-align:center;color:var(--pink-dark)">Your La2Mache Bag</h2>
+    <div class="bag">
+      <div id="bag">
+        <p id="removable">Currently Empty! Please Choose A Product</p>
+      </div>
+      <div style="margin-top: 120px;" id="yourTotal">
+        <h4>Your Total</h4>
+        <p id="totalPrice">0.00$</p>
+      </div>
+      <div style="margin-top: 50px;">
+        <h3>Enter Your Information</h3>
+        <form onsubmit="event.preventDefault()">
+          <input type="text" placeholder="Name" required id="CustomerName" name="CustomerName"/>
+          <input type="tel" placeholder="Phone Number" required id="CustomerNumber" name="CustomerNumber"/>
+          <input type="text" placeholder="Address" required id="CustomerAddress" name="CustomerAddress" />
+          <textarea placeholder="Additional Notes" rows="3" id="CustomerNotes" name="CustomerNotes"></textarea>
+          <button type="submit" id="PlaceOrder">Place Order</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About La2mache</h2>
+    <p>At La2mache, we craft artisanal sweets that blend innovation and indulgence. Our freeze-dried ice cream keeps the creamy flavor without the chill, while our Belgian chocolates deliver timeless luxury in every piece. Made with passion, packed with joy.</p>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Get in Touch</h2>
+    <form onsubmit="event.preventDefault();alert('Demo form. Connect this to your email or backend to receive messages.')">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea placeholder="Your Message" rows="4" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 La2mache — Freeze-Dried Ice Cream & Premium Belgian Chocolate</p>
+    <div class="socials">
+      <a href="https://instagram.com/La2mache" target="_blank">Instagram</a>
+      <a href="https://facebook.com/people/La2mache/61579249376573" target="_blank">Facebook</a>
+      <a href="https://tiktok.com/@La2mache" target="_blank">TikTok</a>
+    </div>
+  </footer>
+
+  <script>
+    var maxSelections = 4; // Set your desired limit here
+    var checkboxes = document.querySelectorAll('.limited-checkbox');
+
+    checkboxes.forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        var checkedCount = document.querySelectorAll('.limited-checkbox:checked').length;
+
+        if (checkedCount > maxSelections) {
+          this.checked = false; // Uncheck the current box
+          alert(`You can only select a maximum of ${maxSelections} flavors.`);
+        }
+      });
+    });
+  </script>
+
+  <script>
+    // Reveal sections on scroll
+    var sections=document.querySelectorAll('section');
+    var reveal=()=>{sections.forEach(s=>{var rect=s.getBoundingClientRect();if(rect.top<window.innerHeight-100){s.classList.add('visible')}})};
+    window.addEventListener('scroll',reveal);window.addEventListener('load',reveal);
+
+    // Dynamic WhatsApp links
+    var iceCreamBtn = document.querySelectorAll('.product')[0].querySelector('.buy-btn');
+    var chocolateBtn = document.querySelectorAll('.product')[1].querySelector('.buy-btn');
+    var mixBtn = document.querySelectorAll('.product')[2].querySelector('.buy-btn');
+    var OrderBtn = document.getElementById('PlaceOrder');
+
+    var iceCreamSize = document.getElementById('ice-cream-size');
+    var iceCreamFlavor = document.getElementById('ice-cream-flavor');
+    var chocolateSize = document.getElementById('chocolate-size');
+    var mixSelect = document.getElementById('mix-cream-size');
+    
+    var totP = document.getElementById("totalPrice");
+    var divBag = document.getElementById("bag");
+    var totalPrice = 0;
+    
+
+    iceCreamBtn.addEventListener('click', () => {
+      var size = encodeURIComponent(iceCreamSize.value.split('—')[0].trim());
+      var price = 0;
+      if(size == "Small") price = 2.5;
+      else if(size == "Medium") price = 5.5;
+      else if(size == "Large") price = 9.99;
+      var flavor =encodeURIComponent(iceCreamFlavor.value);
+      totalPrice += price;
+      totalPrice = parseFloat(totalPrice.toFixed(2));
+      var textToRemove =document.getElementById('removable');
+      if (textToRemove) textToRemove.remove();
+      
+      var newItem = document.createElement("div");
+      newItem.innerHTML="Dried Ice Cream " + flavor + " " + size + " "+ price +"$ <button class='rmv-btn'  onclick='deleteParentDiv(this,"+ price + ")'><i class='fa fa-trash-o'></i> Remove</button>";
+      newItem.classList.add("listItem");
+      divBag.appendChild(newItem);
+      totP.innerHTML=totalPrice + "$ + 4$ Delivery Charge";
+      //var url = `https://wa.me/96179142493?text=Hi!%20I’d%20like%20to%20order%20Freeze-Dried%20Ice%20Cream%20(Size:%20${size})${flavor}/${price}`;
+      //window.open(url, '_blank');
+    });
+
+    chocolateBtn.addEventListener('click', () => {
+      var size = encodeURIComponent(chocolateSize.value.split('—')[0].trim());
+      var price = 0;
+      if(size == "Medium") price = 19.99;
+      else if(size == "Large") price = 41.99;
+      totalPrice += price;
+      totalPrice = parseFloat(totalPrice.toFixed(2));
+      var textToRemove =document.getElementById('removable');
+      if (textToRemove) textToRemove.remove();
+
+      var newItem = document.createElement("div");
+      newItem.innerHTML="Premium Belgian Chocolate Box " + size + " "+ price +"$ <button class='rmv-btn' onclick='deleteParentDiv(this,"+ price + ")'><i class='fa fa-trash-o'></i> Remove</button>";
+      newItem.classList.add("listItem");
+      divBag.appendChild(newItem);
+
+      totP.innerHTML=totalPrice + "$ + 4$ Delivery Charge";
+      //var url = `https://wa.me/96179142493?text=Hi!%20I’d%20like%20to%20order%20Belgian%20Chocolate%20Box%20(Size:%20${size})${price}`;
+      //window.open(url, '_blank');
+    });
+
+    mixBtn.addEventListener('click', () => {
+      var checkedCount = document.querySelectorAll('.limited-checkbox:checked').length;
+      if (checkedCount == 0){
+        alert(`Please Select A Flavor!`);
+      }
+      else{
+        var size = encodeURIComponent(mixSelect.value.split('—')[0].trim());
+        var price = 0;
+        if(size == "Medium") price = 5.5;
+        else if(size == "Large") price = 9.99;
+
+        var mixFlavors = document.getElementsByName("flavor");
+        var pickedFlavors = "";
+
+        for( let i = 0; i< mixFlavors.length ; i++){
+          if (mixFlavors[i].checked) pickedFlavors += mixFlavors[i].value;
+        }
+        totalPrice += price;
+        totalPrice = parseFloat(totalPrice.toFixed(2));
+        var textToRemove =document.getElementById('removable');
+        if (textToRemove) textToRemove.remove();
+
+        var newItem = document.createElement("div");
+        newItem.innerHTML="Mixplosion ( "+ pickedFlavors+ ") " + size + " "+ price +"$ <button class='rmv-btn' onclick='deleteParentDiv(this,"+ price + ")'><i class='fa fa-trash-o'></i> Remove</button>";
+        newItem.classList.add("listItem");
+        divBag.appendChild(newItem);
+        totP.innerHTML=totalPrice + "$ + 4$ Delivery Charge";
+      }
+      //var url = `https://wa.me/96179142493?text=Hi!%20I’d%20like%20to%20order%20Belgian%20Chocolate%20Box%20(Size:%20${size})`;
+      //window.open(url, '_blank');
+    });
+
+
+    function deleteParentDiv(buttonElement,price) {
+      // Get the parent element of the button (which is the div in this case)
+      const parentDiv = buttonElement.parentNode;
+      totalPrice -= price;
+      // Remove the parent div from the DOM
+      parentDiv.remove();
+      totalPrice = parseFloat(totalPrice.toFixed(2));
+      totP.innerHTML=totalPrice + "$ + 4$ Delivery Charge";
+      if (totalPrice == 0)totP.innerHTML = "0.00$";
+      if (divBag.children.length === 0){
+        var emptyMsg = document.createElement("p");
+        emptyMsg.setAttribute("id", "removable");
+        emptyMsg.innerHTML="Currently Empty! Please Choose A Product";
+        divBag.appendChild(emptyMsg);
+      }
+    }
+
+    OrderBtn.addEventListener('click',() =>{
+      if (totalPrice == 0)
+      alert("Please Add A Product!");
+      else{
+        var CustomerName = document.getElementById("CustomerName").value;
+        var CustomerNumber = document.getElementById("CustomerNumber").value;
+        var CustomerAddress = document.getElementById("CustomerAddress").value;
+        var CustomerNotes = document.getElementById("CustomerNotes").value;
+        if (CustomerName == "" || CustomerNumber == "" || CustomerAddress == ""){
+          alert("Please Fill Out The Required Fields");
+        }
+        else{
+          CustomerName = CustomerName.replaceAll(" ", "%20");
+          CustomerNumber = CustomerNumber.replaceAll(" ", "%20");
+          CustomerAddress = CustomerAddress.replaceAll(" ", "%20");
+          CustomerNotes = CustomerNotes.replaceAll(" ", "%20");
+          var CustomerOrderMessage = "";
+          var startMessage = "Hello, Here is my order:%0a%0a" ;
+          var CustName = "Name:%20" + CustomerName + "%0a";
+          var CustNumber = "Number:%20" + CustomerNumber + "%0a";
+          var CustAddress = "Address:%20" + CustomerAddress + "%0a";
+          var CustNotes = "Additional%20Notes:%20" + CustomerNotes + "%0a";
+          var orderList = "";
+          var finalPrice = totalPrice + 4;
+          var allItems = document.querySelectorAll('.listItem');
+          for(let i = 0; i< allItems.length; i++){
+            orderList += allItems[i].innerText.replace(" Remove", "%0a");
+          }
+          orderList = orderList.replaceAll(" ", "%20");
+          startMessage = startMessage.replaceAll(" ", "%20");
+          
+          CustomerOrderMessage = startMessage + orderList + "%0aTotal:%20" + finalPrice + "$%20(Delivery%20Charge%20Included)%0a" + "%0a%0aMy%20Info:%0a%0a" + CustName + CustNumber + CustAddress + CustNotes;
+
+          var url = `https://wa.me/96179142493?text=${CustomerOrderMessage}`;
+          window.open(url, '_blank');
+        }
+      }
+    
+    });
+
+  </script>
+
+</body>
+</html>
